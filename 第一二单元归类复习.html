@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《第一二单元归类复习》· 讲评页</title>
+<style>
+:root{
+  --ink:#22262b; --ink2:#4a525c; --ink3:#7c8794;
+  --paper:#fffdfa; --line:#e6e2da; --line2:#f0ece3;
+  --accent:#ef7d2b; --accent2:#f6a75a; --accent-soft:#fff3e6;
+  --blue:#2f6fd0; --green:#2e8b57; --red:#d93a3a;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(40,35,25,.06);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC","Segoe UI",sans-serif;
+  color:var(--ink); background:#f4f1ea; line-height:1.85; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+
+/* ---------- 顶部 ---------- */
+header.top{
+  background:linear-gradient(135deg,#fff8ef 0%,#fffdfa 55%,#fdf3e8 100%);
+  border-bottom:3px solid var(--accent); padding:22px 0 18px;
+}
+.top-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.title-block h1{margin:0;font-size:30px;letter-spacing:1px;font-weight:800;color:#1d2126}
+.title-block h1 .bt{color:var(--accent)}
+.title-block .sub{margin:6px 0 0;color:var(--ink3);font-size:13.5px}
+.badge-row{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.badge.b-src{border-color:var(--accent2);color:#b9631a;background:var(--accent-soft)}
+.badge.b-add{border-color:#bcd8f5;background:#eef6ff;color:#1f5fa8}
+.badge.b-err{border-color:#f3c6c6;background:#fdf0f0;color:#a83232}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky; top:0; z-index:60; background:rgba(255,253,250,.96);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(60,50,30,.05);
+}
+.toolbar-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0}
+.tb-group{display:flex;align-items:center;gap:6px;padding-right:10px;border-right:1px solid var(--line2)}
+.tb-group:last-child{border-right:0}
+.tb-label{font-size:12px;color:var(--ink3);margin-right:2px}
+button.btn{
+  font-family:inherit;font-size:13px;line-height:1.2;padding:7px 13px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;transition:.15s;
+}
+button.btn:hover{border-color:var(--accent2);color:var(--accent);background:var(--accent-soft)}
+button.btn.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.btn.pri:hover{background:#e06a18;color:#fff}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+.sizebtn{width:30px;padding:5px 0;text-align:center}
+.hint{font-size:12px;color:var(--ink3)}
+kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fff;color:var(--ink2)}
+
+/* ---------- 目录 ---------- */
+nav.toc{background:#fff;border-bottom:1px solid var(--line)}
+.toc-inner{display:flex;gap:16px;flex-wrap:wrap;padding:9px 0;align-items:center}
+.toc-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-right:16px;border-right:1px dashed var(--line)}
+.toc-group:last-child{border-right:0;padding-right:0}
+.toc-inner a{
+  font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--line2);background:#fdfcfa;transition:.15s;
+}
+.toc-inner a:hover{border-color:var(--accent2);color:var(--accent);background:var(--accent-soft)}
+.toc-inner a.sheet{font-weight:700;border-color:var(--accent2);background:var(--accent-soft);color:#b9631a}
+
+/* ---------- 卷面 ---------- */
+.sheet{margin:26px 0 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sheet-head{padding:16px 22px 14px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fffaf3,#fffdfa)}
+.sheet-head .row1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sheet-no{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:2px 9px;letter-spacing:1px}
+.sheet-head h2{margin:0;font-size:20px;font-weight:800}
+.sheet-head .src{font-size:12.5px;color:var(--ink3);margin-left:auto}
+.sheet-meta{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.sheet-meta span{font-size:12.5px;color:var(--ink2);background:#f6f4ef;border:1px solid var(--line2);border-radius:6px;padding:2px 10px}
+.focus{margin-top:10px;font-size:13.5px;color:var(--ink2);background:#fbfaf6;border-left:3px solid var(--accent2);padding:9px 14px;border-radius:0 8px 8px 0}
+.focus b{color:var(--ink)}
+
+/* ---------- 任务卡 ---------- */
+.task{
+  position:relative;border-top:1px solid var(--line2);background:var(--paper);
+  transition:box-shadow .18s;
+}
+.task:first-of-type{border-top:0}
+.task.active{box-shadow:inset 0 0 0 2px rgba(239,125,43,.42)}
+.task .cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col{padding:18px 22px;min-height:150px}
+.col.q{border-right:1px dashed var(--line2);background:linear-gradient(180deg,#fffefb,#fffcf6)}
+.col.a{position:relative;background:#fdfdff;transition:background .2s}
+.task.open .col.a{background:#fffdf8}
+.col-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.col-head .t{font-size:15px;font-weight:800;color:#b9631a}
+.col-head .s{font-size:12px;color:#fff;background:var(--accent);border-radius:5px;padding:1px 8px}
+.col-head .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.mini{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--ink3);border-radius:6px;padding:3px 8px;cursor:pointer}
+.mini:hover{border-color:var(--accent2);color:var(--accent)}
+.ahint{font-size:11.5px;color:var(--ink3)}
+body.anno-on .ahint::after{content:"（批注模式下用空格切换）";color:var(--red)}
+.p-line{margin:0 0 9px;font-size:15.5px}
+.p-line.sub{padding-left:2em}
+.p-line.py{font-family:"Times New Roman",Georgia,"Songti SC",serif;letter-spacing:.6px;font-size:16px;color:#1c2b3a}
+.mat{background:#fffaf0;border:1px dashed var(--accent2);border-radius:8px;padding:10px 13px;margin:10px 0}
+.mat .mt{font-size:12.5px;color:#b9631a;font-weight:700;margin-bottom:4px}
+.blank{display:inline-block;min-width:2.4em;border-bottom:1.4px solid #c9c2b4;text-align:center;color:var(--accent);font-weight:700}
+.blank.sm{min-width:1.6em}
+.b-blank{display:inline-block;min-width:3.2em;border-bottom:1.4px solid #c9c2b4;text-align:center;color:var(--accent);font-weight:700}
+.hidden-answer{display:none}
+.task.open .hidden-answer{display:block}
+.mask{
+  position:absolute;inset:46px 22px 22px;border:2px dashed #e3ddcf;border-radius:10px;
+  background:repeating-linear-gradient(45deg,#fbfaf6,#fbfaf6 12px,#f7f5ee 12px,#f7f5ee 24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--ink3);cursor:pointer;text-align:center;padding:16px;
+}
+.mask .ic{font-size:26px;opacity:.55}
+.mask .t1{font-size:14px;color:var(--ink2)}
+.mask .t2{font-size:12px}
+.task.open .mask{display:none}
+.ans-list{margin:0;padding:0;list-style:none}
+.ans-list li{margin:0 0 9px;font-size:15.5px;padding-left:20px;position:relative}
+.ans-list li::before{content:"●";position:absolute;left:0;top:0;font-size:9px;color:var(--accent);top:.55em}
+.tip{
+  margin-top:14px;background:#f2f7ff;border:1px solid #d6e6fb;border-radius:9px;padding:11px 14px;
+  font-size:14px;color:#234;
+}
+.tip .lb{font-weight:800;color:var(--blue);margin-right:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:5px;vertical-align:2px}
+.tag.add{background:#e4f0ff;color:#1a5fb4;border:1px solid #b6d5f7}
+.tag.err{background:#fdecec;color:#b52d2d;border:1px solid #f2c2c2}
+.tag.src{background:#f1eee7;color:#7a6f5e;border:1px solid #e2dccd}
+
+/* ---------- 手写批注 ---------- */
+canvas.anno{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;touch-action:none}
+body.anno-on canvas.anno{pointer-events:auto;cursor:crosshair}
+body.anno-on canvas.anno.erase{cursor:cell}
+.card-tools{
+  position:absolute;right:10px;bottom:8px;z-index:6;display:flex;gap:6px;opacity:0;transition:.16s;
+}
+.task:hover .card-tools{opacity:1}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);
+  background:rgba(34,38,43,.94);color:#fff;font-size:13.5px;padding:9px 18px;border-radius:9px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:200;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- 交付说明 ---------- */
+.deliver{margin:26px 0 60px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.deliver h2{margin:0 0 4px;font-size:19px}
+.deliver .lead{font-size:13.5px;color:var(--ink3);margin:0 0 14px}
+.deliver ol{margin:0;padding-left:22px;font-size:14.5px;color:var(--ink2)}
+.deliver li{margin-bottom:8px}
+.deliver li b{color:var(--ink)}
+.deliver .foot{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3)}
+
+@media (max-width:900px){
+  .task .cols{grid-template-columns:1fr}
+  .col.q{border-right:0;border-bottom:1px dashed var(--line2)}
+  .mask{inset:46px 16px 16px}
+  .col{padding:16px}
+  .title-block h1{font-size:24px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .toolbar,nav.toc,.card-tools,.toast{display:none!important}
+  .sheet{box-shadow:none;page-break-inside:auto}
+  .task{page-break-inside:avoid}
+  .hidden-answer{display:block!important}
+  .mask{display:none!important}
+  .col.a{background:#fffdf8}
+  canvas.anno{display:block!important;position:absolute}
+  .wrap{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="title-block">
+      <h1>《<span class="bt">第一二单元归类复习</span>》</h1>
+      <p class="sub">左右分栏讲评页 · 左题右答 · 答案默认隐藏（点击右栏或按 <kbd>空格</kbd> 显示）· 支持手写批注</p>
+      <div class="badge-row">
+        <span class="badge b-src">来源：王朝霞活页卷·期末 · 2026秋 小学语文 4年级 上册 配人教版</span>
+        <span class="badge">共 2 个卷面 · 14 道大题</span>
+        <span class="badge b-add">含补充答案</span>
+        <span class="badge b-err">含勘误说明</span>
+      </div>
+    </div>
+    <div class="sheet-meta" style="margin:0">
+      <span>卷面一 · 第一单元 · 满分 60 分</span>
+      <span>卷面二 · 第二单元 · 满分 65 分</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="tb-group">
+      <button class="btn pri" id="btnAll">显示全部答案</button>
+      <button class="btn" id="btnNone">隐藏全部答案</button>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">批注</span>
+      <button class="btn" id="btnAnno">✎ 手写模式</button>
+      <button class="btn" id="btnEraser">▨ 橡皮</button>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">颜色</span>
+      <button class="sw on" data-c="#d93a3a" style="background:#d93a3a" title="红笔"></button>
+      <button class="sw" data-c="#2f6fd0" style="background:#2f6fd0" title="蓝笔"></button>
+      <button class="sw" data-c="#2e8b57" style="background:#2e8b57" title="绿笔"></button>
+      <button class="sw" data-c="#22262b" style="background:#22262b" title="黑笔"></button>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">粗细</span>
+      <button class="btn sizebtn" data-w="2">细</button>
+      <button class="btn sizebtn on" data-w="4">中</button>
+      <button class="btn sizebtn" data-w="8">粗</button>
+    </div>
+    <div class="tb-group">
+      <button class="btn" id="btnClearCur">清除当前批注</button>
+      <button class="btn" id="btnClearAll">清除全部批注</button>
+      <button class="btn" id="btnExport">导出当前批注 PNG</button>
+    </div>
+    <div class="tb-group">
+      <button class="btn" id="btnPrint">打印 / 存为 PDF</button>
+    </div>
+    <div class="tb-group">
+      <span class="hint"><kbd>空格</kbd> 显示/隐藏当前题答案　<kbd>↑</kbd><kbd>↓</kbd> 换题　<kbd>B</kbd> 批注开关</span>
+    </div>
+  </div>
+</div>
+
+<nav class="toc"><div class="wrap toc-inner" id="toc"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<section class="wrap deliver">
+  <h2>交付说明</h2>
+  <p class="lead">本页由《第一二单元整体复习+答案_加水印.pdf》（扫描件）逐页识别、整理而成。题目与答案均照原稿；新增、勘误处已逐条标注。</p>
+  <ol>
+    <li><b>分组方式</b>：按<b>卷面</b>分组——卷面一＝PDF 第 1 页（第一单元归类复习，卷内第 1—2 页，满分 60 分）；卷面二＝PDF 第 2 页（第二单元归类复习，卷内第 1—2 页，满分 65 分）。PDF 第 3 页为参考答案页，其内容已拆入对应卷面各题的右栏。</li>
+    <li><b>【补充答案】</b>：<b>卷面二 · 六、1 的改写答案</b>——原答案页本题只重复了原句（"狂风呜咽着刮过荒野，刮过树林，刮过空无一人的街道。"），并未给出改写结果，补出：<b>"狂风刮过荒野，刮过树林，刮过空无一人的街道。"</b>页面中该答案已标 <span class="tag add">补充</span>。</li>
+    <li><b>【勘误】</b>：<b>卷面一 · 二</b> 第 9 个拼音原稿印作 <b>huái bào</b>，而原答案页作 <b>怀疑</b>。按拼音应答"怀抱"，按答案应为"怀疑 huái yí"。页面按答案页保留"怀疑"，并在解析中注明读音以 <b>huái yí</b> 为准（已标 <span class="tag err">勘误</span>）。</li>
+    <li><b>解析全部为新增</b>：原答案页只有"参考答案"，没有任何解析文字。各题右栏的<b>讲评要点</b>（答题方法、易错点、延伸提醒）由讲评补充，编写时依据统编版四年级上册课文与单元语文园地要求。</li>
+    <li><b>按原稿保留的两处出入</b>：卷面一"二、看拼音写词语"标 <b>13 分</b>而只有 10 个词语；卷面二"二"标 <b>22 分</b>而词语 15 个、材料 8 处共 23 个空。分值与题量略有出入，页面照原稿未作改动。</li>
+    <li><b>照录的两处原文</b>：卷面二 · 五、1 中"具"的第二个词原答案页作 <b>俱（提俱）</b>；卷面一 · 二 拼音 <b>huái bào</b>。均按原稿呈现并加注说明。</li>
+    <li><b>手写批注</b>：在卡片任意位置按住拖动即可书写；工具条可切换手写/橡皮、笔色与粗细，并支持"清除当前/全部批注"和"导出当前批注 PNG"。批注按卡片自动保存到浏览器本地（localStorage），刷新不丢失；用"打印 / 存为 PDF"可导出带批注的整页讲义（打印时自动展开全部答案）。</li>
+  </ol>
+  <p class="foot">生成日期：2026-12-28　·　页面为单文件 HTML，离线可用，可直接投屏或分发给学生。</p>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+{
+  id:"sheet1", no:"卷面一", title:"第一单元归类复习",
+  src:"PDF 第 1 页（卷内第 1—2 页）",
+  meta:["满分 60 分","建议用时 30 分钟","王朝霞活页卷·期末 · 2026秋 小学语文 4年级 上册 配人教版"],
+  focus:"掌握本单元会认字、会写字、词语表中词语，积累形容声音的四字词语，掌握\"把\"字句和\"被\"字句，能用表示时间短暂的词语描绘事物，背默《观潮》第 3~4 自然段、古诗《赠刘景文》，理解课文重点内容。",
+  tasks:[
+  {
+    id:"u1-1", name:"一、多音字、易读错字", score:"10分",
+    q:[
+      "1. 照样子，给下列多音字先注音，再组词。（4分）",
+      '<p class="p-line py sub">薄 {（bó）（单薄） /（　　）/（　　）}　　隆 {（　　）/（　　）}</p>',
+      "2. 用\"√\"画出加点字的正确读音。（6分）",
+      '<p class="p-line py sub">漫长（màn mān）　麦穗（suì shuì）　坠落（zhuì duò）</p>',
+      '<p class="p-line py sub">蒙昧（wèi mèi）　瞬间（sùn shùn）　鼎立（dìng dīn）</p>'
+    ],
+    a:[
+      "<b>1.</b> 薄（bó）单薄、（báo）薄片、（bò）薄荷；　隆（lóng）轰隆、（lóng）隆重",
+      "<b>2.</b> 漫长 <b>màn</b>　麦穗 <b>suì</b>　坠落 <b>zhuì</b>　蒙昧 <b>mèi</b>　瞬间 <b>shùn</b>　鼎立 <b>dìng</b>"
+    ],
+    tip:"多音字要\"据义定音\"：单薄（衣薄、不厚）bó，薄片（片状物）báo，薄荷（植物）bò；轰隆、隆重同读 lóng。易读错字按偏旁记字形：穗（禾旁，禾穗）、昧（日旁，蒙昧 mèi）、鼎（鼎立 dìng）。提醒学生：\"坠落\"读 zhuì 不读 duǒ，\"瞬间\"读 shùn 不读 sùn，先读准字音再打\"√\"，不要凭印象。"
+  },
+  {
+    id:"u1-2", name:"二、看拼音写词语", score:"13分",
+    q:[
+      '<p class="p-line py">yú bō　　hé dī　　shú xī　　mó hu　　yǒng dǔ</p>',
+      '<p class="p-line py">tán huà　　suí biàn　　huái bào　　bēng tā　　jì jìng</p>',
+      '<div class="mat"><div class="mt">【新材料·平陆运河】</div>',
+      '<p class="p-line py" style="margin:0">jù（　）报道，平陆运河通过 zhú（　）段施工，jiàn（　）次推进，通航参数已全面达标，于 2026 年 9 月 16 日正式通航。运河的投入使用，能够带动 zhōu wéi（　）地区的发展。这 hào（　）大的工程真是我国的一个奇迹。</p></div>'
+    ],
+    a:[
+      "余波　河堤　熟悉　模糊　拥堵",
+      "谈话　随便　怀疑　崩塌　寂静",
+      "<b>平陆运河</b>：jù（<b>据</b>）　zhú（<b>逐</b>）　jiàn（<b>渐</b>）　zhōu wéi（<b>围</b>）　hào（<b>浩</b>）",
+      '<span class="tag err">勘误</span>本题第 9 个拼音原稿印作 <b>huái bào</b>，而答案页作\"怀疑\"。按拼音应为\"怀抱\"，按答案应为\"<b>怀疑 huái yí</b>\"。讲评时板书\"怀疑 huái yí\"，并提醒学生\"疑\"字不要写错。'
+    ],
+    tip:"看拼音写词语要\"读准→写对→查形近字\"：河堤（提土旁，指堤岸）、模糊（糊米旁）、崩塌（塌土旁）、寂静（静，争）。材料题先读通句子再落笔：\"jù（据）报道\"\"zhú（逐）…jiàn（渐）次推进\"\"zhōu wéi（围）地区\"\"hào（浩）大\"。材料里的拼音后面有时是一个词语，不要只填一个字。"
+  },
+  {
+    id:"u1-3", name:"三、四字词语积累", score:"6分",
+    q:[
+      '<p class="p-line py sub">人山（　）（　）　（　）（　）并进　　山（　）地（　）</p>',
+      '<p class="p-line py sub">风平（　）（　）　（　）（　）荡荡　　（　）（　）麻麻</p>'
+    ],
+    a:[
+      "人海　　齐头　　崩裂",
+      "浪静　　浩浩　　密密"
+    ],
+    tip:"六个词全部出自本单元课文：《观潮》的\"山崩地裂\"；\"人山人海\"\"齐头并进\"写人多；\"风平浪静\"\"浩浩荡荡\"\"密密麻麻\"写潮水与夜色。提醒：\"崩\"不要写成\"绷\"，\"浪\"不要写成\"狼\"；\"浩浩荡荡\"两个\"浩\"都要写。"
+  },
+  {
+    id:"u1-4", name:"四、课文内容要点", score:"每空1分，共9分",
+    q:[
+      "1.《观潮》按照\"潮来前→<span class='blank'></span>→<span class='blank'></span>\"的顺序描写了钱塘江大潮，文中\"浪潮越来越近，犹如<span class='blank'></span>，<span class='blank'></span>飞奔而来；那声音<span class='blank'></span>，好像大地都被震得颤动起来\"，描写了浪潮的<span class='blank'></span>和声音。",
+      "2.《繁星》依次写作者从前在家乡、<span class='blank'></span>、<span class='blank'></span>观星的经历与感受，表达了作者对繁星的<span class='blank'></span>之情。"
+    ],
+    a:[
+      "<b>1.</b> 潮来时；潮去后　│　千万匹白色战马齐头并进；浩浩荡荡地；如同山崩地裂；样子",
+      "<b>2.</b> 三年前在南京；如今在海上；喜爱与依恋"
+    ],
+    tip:"《观潮》结构三段：潮来前（江面平静）→潮来时（潮来、潮头、潮尾）→潮去后（余波）。\"浪潮越来越近\"整句要连起来记：犹如千万匹白色战马齐头并进，浩浩荡荡地飞奔而来；那声音如同山崩地裂。《繁星》按时间推移写：从前在家乡—三年前在南京—如今在海上，\"在星的怀抱中我微笑着，我沉睡着\"表达喜爱与依恋。"
+  },
+  {
+    id:"u1-5", name:"五、语文园地 四字词语积累运用", score:"6+2+3，共11分",
+    q:[
+      '<p class="p-line py sub">锣鼓（　）（　）　（　）（　）欲聋　　悄无（　）（　）</p>',
+      '<p class="p-line py sub">人声（　）（　）　（　）（　）细语　　窃窃（　）（　）</p>',
+      "1. 上述词语都与<span class='b-blank'></span>有关，这样的词语还有：<span class='b-blank'></span>。",
+      "2. 从上面任选一个词语，用一两句话来描绘你从这个词语想到的画面。<span class='b-blank'></span>：<span class='b-blank'></span>"
+    ],
+    a:[
+      "喧天　震耳　声息",
+      "鼎沸　低声　私语",
+      "<b>1.</b> 声音；【示例一】鸦雀无声　【示例二】响彻云霄",
+      "<b>2.【示例一】锣鼓喧天</b>　大红的鼓槌在汉子们手中上下翻飞，金黄的铜锣被敲得震天响，锣鼓一声高过一声，天上的云朵仿佛都要被震散了。",
+      "<b>【示例二】悄无声息</b>　清晨下雪了，一片片雪花无声地飘落在窗台上。远处的屋顶、树梢和墙头也都披上了雪白的外衣。路上没有人影，整个世界像被按下了静音键。偶尔有风过来，积雪从树梢轻轻摇落，连个声响也没有。"
+    ],
+    tip:"六组词写的都是\"声音\"：锣鼓喧天、震耳欲聋、悄无声息、人声鼎沸、低声细语、窃窃私语。第 1 题要找准共同点（都与声音有关），举例要写出声的词语。第 2 题要抓\"画面感\"：先选事物，再用霎时、顿时、忽然、过了一会儿、一会儿工夫把场景写活，不要只解释词语意思。"
+  },
+  {
+    id:"u1-6", name:"六、语文园地 句子练习", score:"2+4，共6分",
+    q:[
+      "1. 按要求把句子改写为\"把\"字句和\"被\"字句。",
+      '<p class="p-line sub">猛烈的暴雨打湿了田野里的庄稼。</p>',
+      '<p class="p-line sub">（1）\"把\"字句：<span class="b-blank"></span>　（2）\"被\"字句：<span class="b-blank"></span></p>',
+      "2. 先选一个事物，然后用方框中的三个词语描绘它，再写下来。",
+      '<p class="p-line sub">雷雨　雪　小狗　太阳　〔霎时　顿时　忽然　过了一会儿　一会儿工夫〕</p>',
+      '<p class="p-line sub"><span class="b-blank"></span>：<span class="b-blank"></span></p>'
+    ],
+    a:[
+      "<b>1.</b>（1）猛烈的暴雨<b>把</b>田野里的庄稼<b>打湿</b>了。　（2）田野里的庄稼<b>被</b>猛烈的暴雨<b>打湿</b>了。",
+      "<b>2.【示例一】雷雨</b>　天空忽然暗了下来，紧接着便电闪雷鸣，大雨霎时倾盆而下，一会儿工夫，屋檐上就挂起了白茫茫的水帘，路面也汇成了条条湍急的水流。",
+      "<b>【示例二】小狗</b>　小狗正在院中休息，墙角忽然传来一阵响动，它顿时起身跑过去。过了一会儿，它在角落里发现了一只跌落的鸟，这才放下警惕，转身离开。"
+    ],
+    tip:"改写\"把/被\"句三步走：①找出\"谁做什么\"；②把\"谁\"提到\"把/被\"后面；③保留修饰语（\"猛烈的\"不能丢）。口诀：把字句＝谁＋把＋什么＋怎么样；被字句＝什么＋被＋谁＋怎么样。第 2 题顺序不能反：先选事物→再选三个词→最后写画面；示例答案开放合理即可，重点看是否用上了三个表示时间短暂的词。"
+  },
+  {
+    id:"u1-7", name:"七、语文园地 古诗背诵", score:"每空1分，共5分",
+    q:[
+      '<p class="p-line sub" style="text-align:center;font-weight:700">赠刘景文</p>',
+      '<p class="p-line sub"><span class="b-blank"></span>，<span class="b-blank"></span>。</p>',
+      '<p class="p-line sub"><span class="b-blank"></span>，<span class="b-blank"></span>。</p>',
+      '<p class="p-line sub">这首诗的作者是宋代的<span class="b-blank"></span>。</p>'
+    ],
+    a:[
+      "荷尽已无擎雨盖，菊残犹有傲霜枝。",
+      "一年好景君须记，最是橙黄橘绿时。",
+      "苏轼"
+    ],
+    tip:"抓住\"擎雨盖\"（荷叶）\"傲霜枝\"（菊花）两个物象背：前两句写深秋残景，后两句由景入情，劝友人珍重眼前好时光。注意\"擎\"读 qíng，\"盖\"指荷叶；作者是宋代苏轼。"
+  }
+  ]
+},
+{
+  id:"sheet2", no:"卷面二", title:"第二单元归类复习",
+  src:"PDF 第 2 页（卷内第 1—2 页）",
+  meta:["满分 65 分","建议用时 30 分钟","王朝霞活页卷·期末 · 2026秋 小学语文 4年级 上册 配人教版"],
+  focus:"掌握本单元会认字、会写字、词语表中词语，积累三字和四字词语，能仿写自问自答的句子，体会不同句子的表达效果并照样子改写句子，背默有关提问的名句，理解课文重点内容。",
+  tasks:[
+  {
+    id:"u2-1", name:"一、多音字、易读错字", score:"7分",
+    q:[
+      "1. 给句中加点的多音字注音。（4分）",
+      '<p class="p-line py sub">（1）他屏（　）气凝神，注视着电视屏（　）幕上精彩的比赛画面。</p>',
+      '<p class="p-line py sub">（2）小猫溜（　）出大门，沿着墙根儿一溜（　）烟儿跑进草丛里。</p>',
+      '<p class="p-line py sub">（3）这位作战经验丰富的将（　）领即将将（　）带领士兵们出征。</p>',
+      '<p class="p-line py sub">（4）龙舟比赛上，各队奋力划（　）桨，在划（　）定的水域展开较量。</p>',
+      "2. 用\"＿＿\"画出每组中加点字的错误读音，并纠正在横线上。（3分）",
+      '<p class="p-line py sub">（1）豌豆（wān）　蝙蝠（biān）　嚷嚷（rǎng）　推荐（jiàn）</p>',
+      '<p class="p-line py sub">（2）绳子（shéng）　荧幕（yín）　保障（zhàng）　计谋（móu）</p>',
+      '<p class="p-line py sub">（3）囚犯（qiú）　橱柜（chú）　输赢（yíng）　窗框（kuāng）</p>'
+    ],
+    a:[
+      "<b>1.</b>（1）bǐng　píng　（2）liū　liù　（3）jiàng　jiāng　（4）huá　huà",
+      "<b>2.</b>（1）嚷嚷 rǎng → <b>rāng</b>　（2）荧幕 yín → <b>yíng</b>　（3）窗框 kuāng → <b>kuàng</b>"
+    ],
+    tip:"第 1 题\"据词定音\"：屏气（屏住气）bǐng、屏幕 píng；溜出（溜走）liū、一溜烟儿（成串）liù；将领 jiàng、将 jiāng 带领（带领／将要）；划桨 huá、划定 huà（划定界限）。第 2 题只在<b>加点字</b>上找错读，其余三个读音是对的：嚷嚷 rāng rang（后字轻声）、荧幕 yíng、窗框 kuàng。判断多音字要看\"词\"，不能只看\"字\"。"
+  },
+  {
+    id:"u2-2", name:"二、看拼音写词语", score:"22分",
+    q:[
+      '<p class="p-line py">bō li　　yī mào　　nǎo dai　　zuǐ ba　　shū shì</p>',
+      '<p class="p-line py">mó cā　　dǎ gǔn　　jiǎ rú　　jiē xiǎo　　wén yíng</p>',
+      '<p class="p-line py">dǒng shì　　zhú tóng　　bǎi fàng　　zhǎng cháo　　céng jīng</p>',
+      '<div class="mat"><div class="mt">【新材料·无人车】</div>',
+      '<p class="p-line py" style="margin:0">随着无人 jià shī（　）技术 yán jiū（　）的深入，2026 年，深圳市投放无人车进行夜间送货。如今，jì shì（　）在夜间，无人车也 néng gòu（　）自主 tàn cè（　）路况，避开不光滑 huá（　）路面上的 gōu（　）坎。有无人车分担配送任务，快递员夜间工作量大大的 wēn tí（　）也会得到缓解。</p></div>'
+    ],
+    a:[
+      "玻璃　衣帽　脑袋　嘴巴　舒适",
+      "摩擦　打滚　假如　揭晓　蚊蝇",
+      "懂事　竹筒　摆放　涨潮　曾经",
+      "<b>无人车材料</b>：驾驶　研究　即使　能够　探测　滑　沟　问题"
+    ],
+    tip:"形近字重点：玻璃（王字旁）、脑袋（页字旁）、摩擦（提手旁＋麻）、假如（亻＋叚）、蚊蝇（虫字旁）、竹筒（竹字头）、涨潮（氵＋张）、懂得 vs 懂事（要读懂别人的心）。材料题读句子再落笔：\"随着无人驾驶技术研究的深入\"\"即使在夜间\"\"无人车也能够自主探测路况\"\"避开不光滑的滑路面上的沟坎\"\"工作量大的问题也会得到缓解\"。材料里的拼音后面可能是一个词语，不要只填一个字。"
+  },
+  {
+    id:"u2-3", name:"三、词语积累", score:"9分",
+    q:[
+      '<p class="p-line py sub">暖（　）（　）　　横七（　）（　）　　大（　）一（　）</p>',
+      '<p class="p-line py sub">各式（　）（　）　　胸（　）（　）竹　　摩拳（　）（　）</p>',
+      '<p class="p-line py sub">（　）（　）勃勃　　出（　）划（　）　　跃跃（　）（　）</p>'
+    ],
+    a:[
+      "洋洋　　竖八　　吃惊",
+      "各样　　有成　　擦掌",
+      "兴致　　谋策　　欲试"
+    ],
+    tip:"九个四字词语：暖洋洋、横七竖八、大吃一惊、各式各样、胸有成竹、摩拳擦掌、兴致勃勃、出谋划策、跃跃欲试，全部出自本单元课文（《一个豆荚里的五粒豆》《夜飞的旅行》《蝙蝠和雷达》）。提醒：\"摩拳擦掌\"的\"擦\"不要写成\"察\"，\"出谋划策\"的\"策\"不要写成\"册\"。"
+  },
+  {
+    id:"u2-4", name:"四、课文内容要点", score:"每空1分，共7分",
+    q:[
+      "1.《一个豆荚里的五粒豆》中，小女孩的病慢慢好了的原因是：<span class='b-blank'></span>",
+      "2.《夜间飞行的秘密》中，飞机能在夜间安全飞行是受到蝙蝠在夜间飞行的启发。给飞机装上雷达，雷达上的天线就像蝙蝠的<span class='blank'></span>，雷达发出的<span class='blank'></span>就像蝙蝠发出的超声波，雷达的接收装置就像蝙蝠的<span class='blank'></span>。",
+      "3.《方帽子店》中，在\"不舒服的方帽子该不该改\"这件事上，大人们的态度是<span class='b-blank'></span>，孩子们却提出了不同的意见，展现了孩子们<span class='b-blank'></span>的品质，这告诉我们：<span class='b-blank'></span>。"
+    ],
+    a:[
+      "<b>1.</b> 豌豆在生长过程中给小女孩带来了生机和活力，让小女孩获得了战胜疾病的信心和勇气",
+      "<b>2.</b> 嘴　　无线电波　　耳朵",
+      "<b>3.</b> 强调传统，拒绝改变；大胆质疑，勇于创新；不能因循守旧，要敢于创新，与时俱进，勇于接受新事物"
+    ],
+    tip:"第 1 题抓两个关键短语：\"带来生机和活力\"\"获得战胜疾病的信心和勇气\"。第 2 题把雷达与蝙蝠一一对应：天线—嘴，雷达波—超声波，接收装置—耳朵。第 3 题两层意思：大人\"强调传统、拒绝改变\"，孩子\"大胆质疑、勇于创新\"；结论落在\"不能因循守旧，要敢于创新，与时俱进，勇于接受新事物\"。"
+  },
+  {
+    id:"u2-5", name:"五、语文园地 汉字积累", score:"9分",
+    q:[
+      "1. 照样子，加偏旁变新字，再组词。（5分）",
+      '<p class="p-line py sub">奏 {（揍）（揍揍）/（　　）}　　末 {（　　）/（　　）}　　具 {（　　）/（　　）}</p>',
+      "2. 选字组词。（4分）",
+      '<p class="p-line py sub">【绸　纲】（　）笔　提（　）　　【氧　洋】（　）溢　（　）气</p>',
+      '<p class="p-line py sub">【棕　综】（　）合　（　）色　　【绣　锈】刺（　）　生（　）</p>'
+    ],
+    a:[
+      "<b>1.</b> 奏—揍（揍揍）、凑（凑合）；　末—沫（泡沫）、抹（涂抹）；　具—俱（俱乐部）、俱（提俱）",
+      "<b>2.</b> 钢笔　提纲　│　洋溢　氧气　│　综合　棕色　│　刺绣　生锈"
+    ],
+    tip:"加偏旁先想\"这个偏旁表示什么\"：扌与手的动作有关（揍、抹），氵与水有关（沫），亻与人有关（俱），冫与寒冷有关（凑）。第 2 题是同音、形近辨析：钢笔／提纲、洋溢／氧气、综合／棕色、刺绣／生锈；先读准词语意思再填字，不要凭字形猜。"
+  },
+  {
+    id:"u2-6", name:"六、语文园地 句子练习", score:"4分",
+    q:[
+      "1. 读一读，体会下列句子的表达效果有什么不同，再照样子改写句子。（2分）",
+      '<p class="p-line py sub">那条狗高兴的时候叫，紧张的时候叫，发怒的时候也叫。</p>',
+      '<p class="p-line py sub">那条狗高兴、紧张、发怒的时候都叫。</p>',
+      '<p class="p-line sub">狂风呜咽着刮过荒野，刮过树林，刮过空无一人的街道。<span class="b-blank"></span></p>',
+      "2. 照样子，写自问自答的句子。（2分）",
+      '<p class="p-line py sub">海底是否没有一点儿声音呢？不是的。海底的动物常常在窃窃私语。</p>',
+      '<p class="p-line sub"><span class="b-blank"></span></p>'
+    ],
+    a:[
+      "<b>1.</b> 排比句语势强、能突出强调，概括句简洁但语势弱。改写：<b>狂风刮过荒野，刮过树林，刮过空无一人的街道。</b> <span class='tag add'>补充</span>",
+      "<b>2.【示例一】</b> 是谁教会了我们知识？当然是我们最敬爱的老师。",
+      "<b>【示例二】</b> 面对挫折我们应该怎么做？当然是要不畏艰难，迎难而上。",
+      '<span class="tag add">补充</span>原答案页本题只重复了原句，未给出改写结果，第 1 小题的改写答案由讲评补充；第 2 小题示例为原答案页内容。'
+    ],
+    tip:"排比句由三个及以上结构相似的分句组成，读起来有节奏、能强调；概括句简洁但语势弱。改写时去掉重复的修饰语（\"呜咽着\"），保留三个并列的动宾结构。自问自答：先提出一个问句，紧接着给出答案，两部分围绕同一话题。"
+  },
+  {
+    id:"u2-7", name:"七、语文园地 名句积累运用", score:"每空1分，共7分",
+    q:[
+      "1. 善疑者，<span class='b-blank'></span>，<span class='b-blank'></span>。",
+      "2.【郑州市】面对学习中的各种疑问，我们应该\"博学之，<span class='blank'></span>，慎思之，<span class='blank'></span>，笃行之\"，遇到不懂的知识要多追问、多思考，再落实到行动中。",
+      "3. 我们要勤学好问，因为\"智能之士，<span class='blank'></span>，<span class='blank'></span>\"。我们在有疑惑时要敢于发问，因为\"<span class='b-blank'></span>，孰能无惑？\"，只有敢于发问才能取得进步。"
+    ],
+    a:[
+      "<b>1.</b> 不疑人之所疑　　而疑人之所不疑",
+      "<b>2.</b> 审问之　　明辨之",
+      "<b>3.</b> 不学不成　　不问不知　　人非生而知之者"
+    ],
+    tip:"三句都出自《论语》：\"知之为知之，不知为不知，是知也\"；\"学而不思则罔，思而不学则殆\"；\"博学之，审问之，慎思之，明辨之，笃行之\"。第 3 题\"孰能无惑\"是反问，等于说\"谁能没有疑惑呢\"，所以要敢于发问；\"不学不成，不问不知\"强调学问来自勤学与提问。"
+  }
+  ]
+}
+];
+
+/* ============ 渲染 ============ */
+const main = document.getElementById('main');
+const toc = document.getElementById('toc');
+let activeTask = null;
+
+DATA.forEach(sheet=>{
+  const sec = document.createElement('section');
+  sec.className='sheet'; sec.id=sheet.id;
+  const head = document.createElement('div');
+  head.className='sheet-head';
+  head.innerHTML =
+    '<div class="row1"><span class="sheet-no">'+sheet.no+'</span><h2>'+sheet.title+'</h2><span class="src">'+sheet.src+'</span></div>'+
+    '<div class="sheet-meta">'+sheet.meta.map(m=>'<span>'+m+'</span>').join('')+'</div>'+
+    '<div class="focus"><b>单元复习要点：</b>'+sheet.focus+'</div>';
+  sec.appendChild(head);
+
+  sheet.tasks.forEach(t=>{
+    const art = document.createElement('article');
+    art.className='task'; art.id=t.id; art.dataset.id=t.id;
+    art.innerHTML =
+      '<canvas class="anno"></canvas>'+
+      '<div class="cols">'+
+        '<section class="col q">'+
+          '<div class="col-head"><span class="t">'+t.name+'</span><span class="s">'+t.score+'</span></div>'+
+          '<div class="col-body">'+t.q.map(x=> x.startsWith('<')? x : '<p class="p-line">'+x+'</p>').join('')+'</div>'+
+        '</section>'+
+        '<section class="col a">'+
+          '<div class="col-head"><span class="t">参考答案与解析</span>'+
+            '<span class="right"><span class="ahint">点击右栏或按空格显示</span></span></div>'+
+          '<div class="a-body hidden-answer">'+
+            '<ul class="ans-list">'+t.a.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+            '<div class="tip"><span class="lb">讲评要点</span>'+t.tip+'</div>'+
+          '</div>'+
+          '<div class="mask"><span class="ic">🔒</span><span class="t1">答案已隐藏</span><span class="t2">点击此处，或按 <kbd>空格</kbd> 显示答案与解析</span></div>'+
+        '</section>'+
+      '</div>'+
+      '<div class="card-tools"><button class="mini" data-act="clear">清除批注</button><button class="mini" data-act="export">导出 PNG</button></div>';
+    sec.appendChild(art);
+  });
+  main.appendChild(sec);
+
+  const grp = document.createElement('span'); grp.className='toc-group';
+  const a = document.createElement('a'); a.href='#'+sheet.id; a.className='sheet'; a.textContent=sheet.no+' · '+sheet.title; grp.appendChild(a);
+  sheet.tasks.forEach(t=>{
+    const b = document.createElement('a'); b.href='#'+t.id; b.textContent=t.name.replace(/^[一二三四五六七]、/,''); grp.appendChild(b);
+  });
+  toc.appendChild(grp);
+});
+
+const tasks = Array.from(document.querySelectorAll('.task'));
+
+/* ============ 答案显隐 ============ */
+function setOpen(task, open){
+  task.classList.toggle('open', open);
+  const hint = task.querySelector('.ahint');
+  hint.textContent = open ? '已显示 · 再点一次隐藏' : '点击右栏或按空格显示';
+  requestAnimationFrame(()=>redraw(task));
+}
+tasks.forEach(t=>{
+  const aCol = t.querySelector('.col.a');
+  aCol.addEventListener('click', e=>{
+    if(e.target.closest('.card-tools')) return;
+    setOpen(t, !t.classList.contains('open'));
+  });
+  t.addEventListener('mouseenter', ()=>{ activeTask=t; tasks.forEach(x=>x.classList.remove('active')); t.classList.add('active'); });
+});
+
+document.getElementById('btnAll').onclick = ()=>{ tasks.forEach(t=>setOpen(t,true)); toast('已展开全部答案'); };
+document.getElementById('btnNone').onclick = ()=>{ tasks.forEach(t=>setOpen(t,false)); toast('已隐藏全部答案'); };
+
+document.addEventListener('keydown', e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='button') return;
+  if(e.code==='Space'||e.key===' '){
+    e.preventDefault();
+    const t = activeTask || tasks[0];
+    if(t){ setOpen(t, !t.classList.contains('open')); scrollToTask(t); }
+  }else if(e.key==='ArrowDown'||e.key==='j'){
+    e.preventDefault(); move(1);
+  }else if(e.key==='ArrowUp'||e.key==='k'){
+    e.preventDefault(); move(-1);
+  }else if(e.key==='b'||e.key==='B'){
+    toggleAnno();
+  }else if(e.key==='Escape'){
+    if(annoMode) toggleAnno();
+  }
+});
+function move(step){
+  const i = tasks.indexOf(activeTask);
+  const n = tasks[Math.max(0, Math.min(tasks.length-1, (i<0?0:i)+step))];
+  activeTask = n; tasks.forEach(x=>x.classList.remove('active')); n.classList.add('active');
+  scrollToTask(n);
+}
+function scrollToTask(t){
+  const r = t.getBoundingClientRect();
+  if(r.top < 90 || r.bottom > window.innerHeight-40) t.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ============ 手写批注 ============ */
+let annoMode=false, curColor='#d93a3a', curWidth=4, eraser=false;
+const STORE='u12-review-anno-v1';
+function loadAll(){ try{ return JSON.parse(localStorage.getItem(STORE)||'{}'); }catch(e){ return {}; } }
+function saveOne(task){
+  const all = loadAll();
+  all[task.dataset.id] = task._strokes;
+  try{ localStorage.setItem(STORE, JSON.stringify(all)); }catch(e){}
+}
+function redraw(task){
+  const cv = task.querySelector('canvas.anno');
+  const r = task.getBoundingClientRect();
+  if(r.width<1||r.height<1) return;
+  const dpr = window.devicePixelRatio||1;
+  cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+  cv.style.width = r.width+'px'; cv.style.height = r.height+'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,r.width,r.height);
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  (task._strokes||[]).forEach(s=>{
+    if(s.pts.length<1) return;
+    ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.erase ? (s.width*4+8) : s.width;
+    ctx.beginPath();
+    if(s.pts.length===1){ ctx.arc(s.pts[0].x*r.width, s.pts[0].y*r.height, ctx.lineWidth/2, 0, Math.PI*2); ctx.fillStyle=s.color; ctx.fill(); }
+    else{
+      ctx.moveTo(s.pts[0].x*r.width, s.pts[0].y*r.height);
+      for(let i=1;i<s.pts.length;i++) ctx.lineTo(s.pts[i].x*r.width, s.pts[i].y*r.height);
+      ctx.stroke();
+    }
+  });
+  ctx.globalCompositeOperation='source-over';
+}
+tasks.forEach(t=>{
+  t._strokes = (loadAll()[t.dataset.id])||[];
+  const cv = t.querySelector('canvas.anno');
+  function pt(e){
+    const r=t.getBoundingClientRect();
+    return { x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height };
+  }
+  cv.addEventListener('pointerdown', e=>{
+    if(!annoMode) return;
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    t._cur = { color:curColor, width:curWidth, erase:eraser, pts:[pt(e)] };
+    t._strokes.push(t._cur);
+    redraw(t);
+  });
+  cv.addEventListener('pointermove', e=>{
+    if(!t._cur) return;
+    e.preventDefault();
+    const p = pt(e);
+    const last = t._cur.pts[t._cur.pts.length-1];
+    if(Math.abs(p.x-last.x)+Math.abs(p.y-last.y) < 0.002) return;
+    t._cur.pts.push(p); redraw(t);
+  });
+  const end = e=>{ if(t._cur){ t._cur=null; saveOne(t); } };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', end);
+  t.querySelector('.card-tools').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    e.stopPropagation();
+    if(b.dataset.act==='clear'){ t._strokes=[]; redraw(t); saveOne(t); toast('已清除本题批注'); }
+    else if(b.dataset.act==='export'){ exportTask(t); }
+  });
+});
+
+function toggleAnno(){
+  annoMode = !annoMode;
+  document.body.classList.toggle('anno-on', annoMode);
+  document.getElementById('btnAnno').classList.toggle('on', annoMode);
+  document.getElementById('btnEraser').classList.toggle('on', annoMode && eraser);
+  toast(annoMode ? '手写批注已开启：在卡片上按住拖动书写' : '手写批注已关闭');
+}
+document.getElementById('btnAnno').onclick = toggleAnno;
+document.getElementById('btnEraser').onclick = ()=>{
+  eraser = !eraser;
+  document.getElementById('btnEraser').classList.toggle('on', eraser);
+  document.querySelectorAll('canvas.anno').forEach(c=>c.classList.toggle('erase', eraser));
+  toast(eraser?'橡皮已开启':'已切回画笔');
+};
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); curColor=b.dataset.c; eraser=false;
+  document.getElementById('btnEraser').classList.remove('on');
+  document.querySelectorAll('canvas.anno').forEach(c=>c.classList.remove('erase'));
+});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-w]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); curWidth=parseInt(b.dataset.w,10);
+});
+document.getElementById('btnClearCur').onclick = ()=>{
+  const t=activeTask||tasks[0]; if(!t) return;
+  t._strokes=[]; redraw(t); saveOne(t); toast('已清除当前题批注');
+};
+document.getElementById('btnClearAll').onclick = ()=>{
+  if(!confirm('确定清除本页所有手写批注？')) return;
+  tasks.forEach(t=>{ t._strokes=[]; redraw(t); });
+  localStorage.removeItem(STORE); toast('已清除全部批注');
+};
+function exportTask(task){
+  const cv = task.querySelector('canvas.anno');
+  const r = task.getBoundingClientRect();
+  const out = document.createElement('canvas');
+  const dpr = window.devicePixelRatio||1;
+  out.width = Math.round(r.width*dpr); out.height = Math.round(r.height*dpr);
+  const ctx = out.getContext('2d');
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,out.width,out.height);
+  ctx.drawImage(cv,0,0);
+  const a=document.createElement('a');
+  a.download = '批注_'+task.id+'.png'; a.href=out.toDataURL('image/png'); a.click();
+  toast('已导出批注 PNG');
+}
+document.getElementById('btnExport').onclick = ()=>{
+  const t=activeTask||tasks[0]; if(!t) return; exportTask(t);
+};
+document.getElementById('btnPrint').onclick = ()=>window.print();
+/* 点击工具条按钮后失焦，避免随后按空格触发按钮而非切换答案 */
+document.querySelectorAll('.toolbar button, .card-tools button').forEach(b=>{
+  b.addEventListener('click', ()=>b.blur());
+});
+
+/* ============ 杂项 ============ */
+let tt=null;
+function toast(msg){
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2000);
+}
+let rt=null;
+window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>tasks.forEach(redraw),150); });
+window.addEventListener('beforeprint', ()=>tasks.forEach(t=>t.querySelector('.a-body').classList.remove('hidden-answer')));
+tasks.forEach(t=>setTimeout(()=>redraw(t),60));
+activeTask = tasks[0]; tasks[0].classList.add('active');
+</script>
+</body>
+</html>
